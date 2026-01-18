@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכים - Arrays</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #0ea5e9;
+            --orange-accent: #f97316;
+            --orange-dark: #ea580c;
+            --purple: #6366f1;
+            --green: #10b981;
+            --text-dark: #374151;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            background: #f0f4f8;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+
+        .slide {
+            padding: 40px 60px 60px 60px;
+            min-height: calc(100vh - 120px);
+            display: none;
+            position: relative;
+        }
+
+        .slide.active {
+            display: block !important;
+        }
+
+        .title-slide {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 50%, var(--orange-accent) 100%);
+            color: white;
+            display: none;
+        }
+
+        .title-slide.active {
+            display: flex !important;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .title-slide h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .content-slide h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin: 0 0 20px 0;
+            border-bottom: 4px solid var(--orange-accent);
+            padding-bottom: 15px;
+        }
+
+        .content-slide h3 {
+            font-size: 1.8rem;
+            color: var(--secondary-blue);
+            margin: 20px 0 15px 0;
+        }
+
+        .code-display {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .code-keyword { color: #c678dd; }
+        .code-type { color: #56b6c2; }
+        .code-string { color: #98c379; }
+        .code-comment { color: #5c6370; font-style: italic; }
+
+        .hint-button, .question-button {
+            background: linear-gradient(135deg, var(--orange-accent), var(--orange-dark));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: inline-block;
+            margin: 20px auto;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .question-button {
+            background: linear-gradient(135deg, var(--purple), #4338ca);
+        }
+
+        .hint-button:hover, .question-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .hint-reveal {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 4px solid var(--secondary-blue);
+            margin: 20px 0;
+            display: none;
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+        }
+
+        .hint-reveal.show, .question-reveal.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        .question-reveal {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(67, 56, 202, 0.1));
+            padding: 25px;
+            border-radius: 15px;
+            border: 3px solid var(--purple);
+            margin: 20px 0;
+            display: none;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin: 40px 0;
+            background: var(--bg-light);
+            padding: 35px;
+            border-radius: 20px;
+            border: 3px solid var(--secondary-blue);
+            text-align: center;
+        }
+
+        .array-visual {
+            display: flex;
+            gap: 0;
+            margin: 30px auto;
+            justify-content: center;
+            flex-wrap: nowrap;
+            direction: ltr;
+            max-width: 100%;
+        }
+
+        .array-cell {
+            min-width: 70px;
+            height: 80px;
+            border: 3px solid var(--secondary-blue);
+            border-left: none;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            background: white;
+            padding-left: 10px;
+        }
+
+        .array-cell:first-child {
+            border-left: 3px solid var(--secondary-blue);
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+
+        .array-cell:last-child {
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .array-dots {
+            min-width: 50px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-blue);
+        }
+
+        .array-index {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--orange-accent);
+            margin-bottom: 5px;
+        }
+
+        .array-value {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .array-type-example {
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary-blue);
+        }
+
+        .focus-item {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(30, 58, 138, 0.1));
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 2px solid var(--secondary-blue);
+        }
+
+        .centered-note {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 4px solid var(--secondary-blue);
+            margin: 30px auto 0;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        /*.slide:not(.title-slide)::before {
+            content: "h";
+            position: absolute;
+            top: 5px;
+            left: 35px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 300;
+            font-size: 5rem;
+            opacity: 0.2;
+            color: var(--primary-blue);
+            z-index: 10;
+            pointer-events: none;
+        }*/
+
+        /*.slide:not(.title-slide)::after {
+            content: "y";
+            position: absolute;
+            top: 5px;
+            left: 52px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 300;
+            font-size: 5rem;
+            opacity: 0.2;
+            color: var(--orange-accent);
+            z-index: 10;
+            pointer-events: none;
+        }*/
+
+        .nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 20px;
+            right: 45px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 6px 12px;
+            border-radius: 15px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .copyright {
+            position: fixed;
+            bottom: 25px;
+            left: 20px;
+            font-size: 0.7rem;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 6px 12px;
+            border-radius: 15px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        /*@media (max-width: 768px) {
+            .slide { padding: 20px 15px 80px 15px; }
+            .title-slide h1 { font-size: 2.5rem; }
+            .content-slide h2 { font-size: 2rem; }
+            .code-display { font-size: 0.9rem; padding: 15px; }
+            .array-visual { flex-wrap: wrap; }
+            .slide:not(.title-slide)::before,
+            .slide:not(.title-slide)::after { font-size: 3rem; }
+            .slide-number { visibility: hidden; }
+            .copyright { display: none !important; }
+        }*/
+
+        @media (max-width: 768px) {
+            .slide { padding: 20px 15px 80px 15px; }
+            .title-slide h1 { font-size: 2.5rem; }
+            .content-slide h2 { font-size: 2rem; }
+            .code-display { font-size: 0.9rem; padding: 15px; }
+            .array-visual { flex-wrap: wrap; }
+            .slide-number { visibility: hidden; }
+            .copyright { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <h1>מערכים</h1>
+            <div class="subtitle">Arrays</div>
+            <div class="subtitle">למידה פעילה</div>
+            <div style="font-size: 1.4rem; margin-top: 20px; opacity: 0.7; color: #e0f2fe;">
+                 
+            </div>
+        </div>
+
+        <!-- Slide 2: Initial Code -->
+        <div class="slide content-slide">
+            <h2>משחק קוביה</h2>
+            <div style="text-align: center; margin-bottom: -10px; margin-top: -20px;">
+                <button class="hint-button" onclick="showHint('code-explanation')">מה עושה הקוד? 🤔</button>
+            </div>
+            <div class="hint-reveal" id="code-explanation">
+                <p style="font-size: 1.3rem; color: var(--text-dark); margin-bottom: 5px;">
+                    זהו משחק קוביה:<br> התוכנית מטילה קוביה <strong>שש</strong> פעמים, ואם בהטלה <strong>השישית</strong> יוצא <strong>6</strong> - ניצחת!
+                </p>
+            </div>
+            <div class="code-display"><span class="code-keyword">Random</span> random = <span class="code-keyword">new</span> <span class="code-keyword">Random</span>();
+<span class="code-type">int</span> roll;
+<span class="code-keyword">for</span> (<span class="code-type">int</span> i = 1; i &lt;= 6; i++)
+{
+    roll = random.Next(1, 7);
+    Console.WriteLine(<span class="code-string">"Roll #"</span> + i + <span class="code-string">": "</span> + roll);
+}
+<span class="code-keyword">if</span> (roll == 6)
+{
+    Console.WriteLine(<span class="code-string">"You won!"</span>);
+}</div>
+            </div>
+
+        <!-- Slide 3: Gold medal + hint -->
+        <div class="slide content-slide">
+            <h2>בואו נשדרג</h2>
+            <div style="display: flex; gap: 30px; margin-bottom: 5px; align-items: flex-start;">
+                <!-- Right side: Medal text (appears first in RTL) -->
+                <div style="flex: 1; text-align: right;">
+                    <p style="font-size: 1.3rem; color: var(--text-dark);">
+                        עכשיו <strong>נוסיף דירוגים</strong>:<br>
+                        • אם בהטלה השישית יצא 6 ← מדליית זהב 🥇<br>
+                        • אם בהטלה החמישית יצא 5 ← מדליית כסף 🥈<br>
+                        • אם בהטלה הרביעית יצא 4 ← מדליית ארד 🥉
+                    </p>
+                </div>
+                
+                <!-- Left side: Question + Hint (clean, no background) -->
+                <div style="width: 260px; text-align: center;">
+                    <div style="font-size: 1.2rem; font-weight: 600; color: var(--primary-blue); margin-bottom: 5px;">
+                        איך נעשה את זה?🤔
+                    </div>
+                    <button class="hint-button" onclick="showHint('hint1')">💡 רמז</button>
+                    <div class="hint-reveal" id="hint1" style="margin-top: 15px; font-size: 1.1rem; color: var(--text-dark); text-align: right; padding: 10px;">
+                        איזה כלי תכנותי למדנו בתחילת השנה שעוזר לנו לזכור?
+                    </div>
+                </div>
+            </div>            
+            <div class="code-display"><span class="code-keyword">Random</span> random = <span class="code-keyword">new</span> <span class="code-keyword">Random</span>();
+<span class="code-type">int</span> roll;
+<span class="code-keyword">for</span> (<span class="code-type">int</span> i = 1; i &lt;= 6; i++)
+{
+    roll = random.Next(1, 7);
+    Console.WriteLine(<span class="code-string">"Roll #"</span> + i + <span class="code-string">": "</span> + roll);
+}
+<span class="code-keyword">if</span> (roll == 6)
+{
+    Console.WriteLine(<span class="code-string">"Gold medal! 🥇"</span>);
+}
+<span class="code-keyword">else</span>
+{
+    <span class="code-comment">// ???</span>
+}</div>
+        </div>
+
+        <!-- Slide 4: Solution with 3 medals -->
+        <div class="slide content-slide">
+            <h2>הפתרון - משתנים!</h2>
+<div style="display: flex; gap: 30px; margin-bottom: 20px; align-items: flex-start;">
+                <!-- Right side: Explanation text (appears first in RTL) -->
+                <div style="flex: 1; text-align: right;">
+                    <p style="font-size: 1.2rem; color: var(--text-dark);">
+                        נשתמש במשתנים כדי לזכור את ההטלות! כל משתנה ישמור ערך אחד.
+                    </p>
+                </div>
+                
+                <!-- Left side: Question box -->
+                <div style="width: 240px;">
+                    <div style="font-size: 1.2rem; font-weight: 600; color: var(--primary-blue); margin-bottom: 10px;">
+                        למה שלא נבדוק את הזכיות בתוך הלולאה?🤔
+                    </div>
+                </div>
+            </div>            <div class="code-display"><span class="code-keyword">Random</span> random = <span class="code-keyword">new</span> <span class="code-keyword">Random</span>();
+<span class="code-type">int</span> roll6 = 0, roll5 = 0, roll4 = 0;
+<span class="code-type">int</span> roll;
+<span class="code-keyword">for</span> (<span class="code-type">int</span> i = 1; i &lt;= 6; i++)
+{
+    roll = random.Next(1, 7);
+    Console.WriteLine(<span class="code-string">"Roll #"</span> + i + <span class="code-string">": "</span> + roll);
+    
+    <span class="code-keyword">if</span> (i == 6) roll6 = roll;
+    <span class="code-keyword">if</span> (i == 5) roll5 = roll;
+    <span class="code-keyword">if</span> (i == 4) roll4 = roll;
+}
+<span class="code-keyword">if</span> (roll6 == 6)
+{
+    Console.WriteLine(<span class="code-string">"Gold medal! 🥇"</span>);
+}
+<span class="code-keyword">else</span> <span class="code-keyword">if</span> (roll5 == 5)
+{
+    Console.WriteLine(<span class="code-string">"Silver medal! 🥈"</span>);
+}
+<span class="code-keyword">else</span> <span class="code-keyword">if</span> (roll4 == 4)
+{
+    Console.WriteLine(<span class="code-string">"Bronze medal! 🥉"</span>);
+}</div>
+        </div>
+
+        <!-- Slide 5: Consolation prizes + question -->
+        <div class="slide content-slide">
+            <h2>גם פרסי ניחומים!</h2>
+            <p style="font-size: 1.3rem; color: var(--text-dark); margin-bottom: 20px;">
+                מה אם נרצה גם פרס תנחומים במקרים:<br>
+                • הטלה שלישית = 3 <br>
+                • הטלה שניה = 2 <br>
+                • הטלה ראשונה = 1   
+            </p>
+            <div class="code-display"><span class="code-type">int</span> roll6 = 0, roll5 = 0, roll4 = 0;
+<span class="code-type">int</span> roll3 = 0, roll2 = 0, roll1 = 0;
+<span class="code-type">int</span> roll;
+
+<span class="code-keyword">for</span> (<span class="code-type">int</span> i = 1; i &lt;= 6; i++)
+{
+    roll = random.Next(1, 7);
+    Console.WriteLine(<span class="code-string">"Roll #"</span> + i + <span class="code-string">": "</span> + roll);
+    
+    <span class="code-keyword">if</span> (i == 1) roll1 = roll;
+    <span class="code-keyword">if</span> (i == 2) roll2 = roll;
+    <span class="code-keyword">if</span> (i == 3) roll3 = roll;
+    <span class="code-keyword">if</span> (i == 4) roll4 = roll;
+    <span class="code-keyword">if</span> (i == 5) roll5 = roll;
+    <span class="code-keyword">if</span> (i == 6) roll6 = roll;
+}
+
+<span class="code-keyword">if</span> (roll6 == 6) Console.WriteLine(<span class="code-string">"Gold! 🥇"</span>);
+<span class="code-keyword">else</span> <span class="code-keyword">if</span> (roll5 == 5) Console.WriteLine(<span class="code-string">"Silver! 🥈"</span>);
+<span class="code-keyword">else</span> <span class="code-keyword">if</span> (roll4 == 4) Console.WriteLine(<span class="code-string">"Bronze! 🥉"</span>);
+<span class="code-keyword">else</span> <span class="code-keyword">if</span> (roll3 == 3 || roll2 == 2 || roll1 == 1)
+{
+    Console.WriteLine(<span class="code-string">"Consolation prize!"</span>);
+}</div>
+            <div style="text-align: center;">
+                <button class="question-button" onclick="showQuestion('question1')">🤔 אבל מה אם...?</button>
+            </div>
+            <div class="question-reveal" id="question1">
+                מה אם היינו צריכים 100 ערכים?<br>
+                נצטרך 100 משתנים??
+            </div>
+        </div>
+
+        <!-- Slide 6: The BIG problem -->
+        <div class="slide content-slide">
+            <h2>הבעיה הגדולה!</h2>
+            <div class="code-display" style="font-size: 0.85rem;"><span class="code-type">int</span> roll1, roll2, roll3, roll4, roll5, roll6, roll7, roll8, roll9, roll10;
+<span class="code-type">int</span> roll11, roll12, roll13, roll14, roll15, roll16, roll17, roll18, roll19, roll20;
+<span class="code-type">int</span> roll21, roll22, roll23, roll24, roll25, roll26, roll27, roll28, roll29, roll30;
+<span class="code-type">int</span> roll31, roll32, roll33, roll34, roll35, roll36, roll37, roll38, roll39, roll40;
+<span class="code-type">int</span> roll41, roll42, roll43, roll44, roll45, roll46, roll47, roll48, roll49, roll50;
+<span class="code-type">int</span> roll51, roll52, roll53, roll54, roll55, roll56, roll57, roll58, roll59, roll60;
+<span class="code-type">int</span> roll61, roll62, roll63, roll64, roll65, roll66, roll67, roll68, roll69, roll70;
+<span class="code-type">int</span> roll71, roll72, roll73, roll74, roll75, roll76, roll77, roll78, roll79, roll80;
+<span class="code-type">int</span> roll81, roll82, roll83, roll84, roll85, roll86, roll87, roll88, roll89, roll90;
+<span class="code-type">int</span> roll91, roll92, roll93, roll94, roll95, roll96, roll97, roll98, roll99, roll100;
+
+<span class="code-comment">// ...והרבה מאוד if statements...</span></div>
+            <div style="text-align: center; font-size: 2rem; color: var(--orange-accent); margin-top: 20px;">
+                😱 זה לא יכול להמשיך ככה!
+            </div>
+        </div>
+
+        <!-- Slide 7: Luckily -->
+        <div class="slide content-slide">
+            <div class="question">
+                למזלנו, שפות התכנות<br>
+                הכינו לנו פתרון לבעיה הזו!
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <div style="font-size: 2.5rem; color: var(--primary-blue); font-weight: 600; margin-bottom: 20px;">
+                    זה מה שנלמד היום
+                </div>
+                <div style="font-size: 3.5rem; font-weight: 700;">
+                    <span style="color: var(--primary-blue);">מערכים</span>
+                    <span style="color: var(--text-light); margin: 0 20px;">-</span>
+                    <span style="color: var(--orange-accent);">Arrays</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Transition with note -->
+        <div class="slide content-slide">
+            <h2>הפתרון: מערך!</h2>
+            <div style="text-align: center; margin: 40px 0;">
+                <div style="font-size: 1.5rem; color: var(--text-dark); margin-bottom: 30px;">
+                    במקום 100 משתנים נפרדים...
+                </div>
+                <div class="array-visual">
+                    <div class="array-cell">
+                        <div class="array-index">[0]</div>
+                        <div class="array-value">3</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[1]</div>
+                        <div class="array-value">5</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[2]</div>
+                        <div class="array-value">2</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[3]</div>
+                        <div class="array-value">6</div>
+                    </div>
+                    <div class="array-dots">...</div>
+                    <div class="array-cell">
+                        <div class="array-index">[97]</div>
+                        <div class="array-value">4</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[98]</div>
+                        <div class="array-value">1</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[99]</div>
+                        <div class="array-value">2</div>
+                    </div>
+                </div>
+                <div style="font-size: 1.5rem; color: var(--text-dark); margin: 30px 0;">
+                    משתנה אחד שמחזיק מאה ערכים!
+                </div>
+                <div style="text-align: center;">
+                    <div class="code-display" style="display: inline-block; text-align: left;"><span class="code-type">int</span>[] rolls = <span class="code-keyword">new</span> <span class="code-type">int</span>[100];</div>
+                </div>
+            </div>
+            <div class="centered-note">
+                <div style="font-size: 1.3rem; margin-bottom: 10px; color: var(--primary-blue); font-weight: 600;">
+                    אל תדאגו!
+                </div>
+                <div style="font-size: 1.1rem; color: var(--text-dark);">
+                    בהמשך השיעור נסביר את מבנה הקוד ונלמד בדיוק איך כותבים את זה.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Array concept -->
+        <div class="slide content-slide">
+            <h2>מה זה מערך?</h2>
+            <div class="focus-item">
+                <h3 style="margin-bottom: 15px;">מערך = מיכל שמחזיק ערכים רבים מאותו טיפוס</h3>
+                <p style="font-size: 1.3rem; margin-bottom: 20px;">
+                    במקום משתנה אחד לכל ערך, יש לנו "תאים" מסודרים
+                </p>
+            </div>
+            <div style="margin: 30px 0;">
+                <h3>דוגמה: מערך של 6 מספרים שלמים</h3>
+                <div class="array-visual">
+                    <div class="array-cell">
+                        <div class="array-index">[0]</div>
+                        <div class="array-value">85</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[1]</div>
+                        <div class="array-value">92</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[2]</div>
+                        <div class="array-value">78</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[3]</div>
+                        <div class="array-value">95</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[4]</div>
+                        <div class="array-value">88</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[5]</div>
+                        <div class="array-value">73</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <div class="code-display" style="display: inline-block;"><span class="code-type">int</span>[] scores = <span class="code-keyword">new</span> <span class="code-type">int</span>[6];</div>
+                </div>
+            </div>
+            <div class="focus-item" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.1)); border-color: var(--orange-accent);">
+                <div style="font-size: 1.3rem; font-weight: 600; color: var(--orange-accent);">
+                    ⚠️ חשוב! מערכים מתחילים לספור מ-0
+                </div>
+                <div style="font-size: 1.1rem; margin-top: 10px; color: var(--text-dark);">
+                    התא הראשון הוא [0], השני הוא [1], וכן הלאה...
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Different types -->
+        <div class="slide content-slide">
+            <h2>סוגי מערכים שונים</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 25px; color: var(--text-dark);">
+                כל מערך חייב להכיל ערכים מאותו טיפוס
+            </p>
+            <div class="array-type-example">
+                <h3 style="color: var(--secondary-blue); margin-bottom: 10px;">מערך מספרים שלמים (int)</h3>
+                <div class="array-visual">
+                    <div class="array-cell" style="min-width: 60px; height: 70px;">
+                        <div class="array-index">[0]</div>
+                        <div class="array-value" style="font-size: 1.2rem;">85</div>
+                    </div>
+                    <div class="array-cell" style="min-width: 60px; height: 70px;">
+                        <div class="array-index">[1]</div>
+                        <div class="array-value" style="font-size: 1.2rem;">92</div>
+                    </div>
+                    <div class="array-cell" style="min-width: 60px; height: 70px;">
+                        <div class="array-index">[2]</div>
+                        <div class="array-value" style="font-size: 1.2rem;">78</div>
+                    </div>
+                    <div class="array-cell" style="min-width: 60px; height: 70px;">
+                        <div class="array-index">[3]</div>
+                        <div class="array-value" style="font-size: 1.2rem;">95</div>
+                    </div>
+                    <div class="array-cell" style="min-width: 60px; height: 70px;">
+                        <div class="array-index">[4]</div>
+                        <div class="array-value" style="font-size: 1.2rem;">88</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <div class="code-display" style="display: inline-block; font-size: 1rem;"><span class="code-type">int</span>[] scores = <span class="code-keyword">new</span> <span class="code-type">int</span>[5];</div>
+                </div>
+            </div>
+            <div class="array-type-example">
+                <h3 style="color: var(--secondary-blue); margin-bottom: 10px;">מערך ערכי אמת (bool)</h3>
+                <div class="array-visual">
+                    <div class="array-cell" style="min-width: 65px; height: 70px;">
+                        <div class="array-index">[0]</div>
+                        <div class="array-value" style="font-size: 0.95rem;">true</div>
+                    </div>
+                    <div class="array-cell" style="min-width: 65px; height: 70px;">
+                        <div class="array-index">[1]</div>
+                        <div class="array-value" style="font-size: 0.95rem;">false</div>
+                    </div>
+                    <div class="array-cell" style="min-width: 65px; height: 70px;">
+                        <div class="array-index">[2]</div>
+                        <div class="array-value" style="font-size: 0.95rem;">true</div>
+                    </div>
+                    <div class="array-cell" style="min-width: 65px; height: 70px;">
+                        <div class="array-index">[3]</div>
+                        <div class="array-value" style="font-size: 0.95rem;">true</div>
+                    </div>
+                    <div class="array-cell" style="min-width: 65px; height: 70px;">
+                        <div class="array-index">[4]</div>
+                        <div class="array-value" style="font-size: 0.95rem;">false</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <div class="code-display" style="display: inline-block; font-size: 1rem;"><span class="code-type">bool</span>[] answers = <span class="code-keyword">new</span> <span class="code-type">bool</span>[5];</div>
+                </div>
+            </div>
+            <div class="array-type-example">
+                <h3 style="color: var(--secondary-blue); margin-bottom: 10px;">מערך מספרים עשרוניים (double)</h3>
+                <div class="array-visual">
+                    <div class="array-cell" style="min-width: 70px; height: 70px;">
+                        <div class="array-index">[0]</div>
+                        <div class="array-value" style="font-size: 1.05rem;">19.99</div>
+                    </div>
+                    <div class="array-cell" style="min-width: 70px; height: 70px;">
+                        <div class="array-index">[1]</div>
+                        <div class="array-value" style="font-size: 1.05rem;">25.50</div>
+                    </div>
+                    <div class="array-cell" style="min-width: 70px; height: 70px;">
+                        <div class="array-index">[2]</div>
+                        <div class="array-value" style="font-size: 1.05rem;">12.75</div>
+                    </div>
+                    <div class="array-cell" style="min-width: 70px; height: 70px;">
+                        <div class="array-index">[3]</div>
+                        <div class="array-value" style="font-size: 1.05rem;">8.99</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <div class="code-display" style="display: inline-block; font-size: 1rem;"><span class="code-type">double</span>[] prices = <span class="code-keyword">new</span> <span class="code-type">double</span>[4];</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Transition to activity -->
+        <div class="slide content-slide">
+            <div class="question">
+                לפני שנצלול לפרטים,<br>
+                בואו נתנסה בתוכנית קטנה!
+            </div>
+            <div class="focus-item" style="margin-top: 40px; font-size: 1.3rem;">
+                <div style="color: var(--primary-blue); font-weight: 600; margin-bottom: 15px;">
+                    ⏰ הגיע הזמן לפעילות מעשית<br>
+                    קבלו קוד מוכן ושני אתגרים קטנים לשנות בו.
+                </div>
+                <div>
+                    <ol style="font-size: 1.2rem; line-height: 2; margin-right: 30px;">
+                        <li>התחלקו לקבוצות (2-3 תלמידים בקבוצה)</li>
+                        <li>היכנסו לסביבת הפיתוח. חפשו: <strong>#onlinegdb c</strong></li>
+                        <li>העתיקו את הקוד שקיבלתם במלואו, במקום כל מה שמופיע בחלון העריכה</li>
+                        <li>קראו את הקוד והבינו איך הוא עובד</li>
+                        <li>התחילו לשחק ולבחון את הזכרון שלכם</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Activity instructions -->
+        <div class="slide content-slide">
+            <h2>פעילות: משחק זיכרון קוביות 🎲</h2>
+            <div class="focus-item">
+                <h3 style="color: var(--secondary-blue);">מהלך המשחק:</h3>
+                בחנו את הזכרון שלכם!
+                <ol style="font-size: 1.2rem; line-height: 2; margin-right: 30px;">
+                    <li>הטילו את הקוביה 6 פעמים והזינו בכל פעם</li>
+                    <li>נסו לזכור את הרצף</li>
+                    <li>הזינו מזכרונכם את ההטלות שקיבלת</li>
+                    <li>קבלו דירוג על התוצאות שלכם</li>
+                </ol>
+            </div>
+            <div class="focus-item" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.1)); border-color: var(--orange-accent); margin-top: 25px;">
+                <h3 style="color: var(--orange-accent);">🎯 אתגר 1:</h3>
+                <p style="font-size: 1.2rem; margin-top: 10px;">
+                    אם זה כבר קל מדי, שנו את הקוד לרצף של 7 הטלות במקום 6
+                </p>
+            </div>
+            <div class="focus-item" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(67, 56, 202, 0.1)); border-color: var(--purple); margin-top: 15px;">
+                <h3 style="color: var(--purple);">🎯 אתגר 2:</h3>
+                <p style="font-size: 1.2rem; margin-top: 10px;">
+                    שנו את התוכנית כך שהיא תשאל בהתחלה את המשתמש כמה הטלות הוא רוצה
+                </p>
+            </div>
+            <!--div style="margin-top: 25px; padding: 20px; background: var(--bg-light); border-radius: 10px; border-right: 4px solid var(--green);">
+                <div style="font-size: 1.2rem; color: var(--green); font-weight: 600; margin-bottom: 10px;">
+                    💡 טיפ חשוב:
+                </div>
+                <div style="font-size: 1.1rem;">
+                    הקוד הזה יישאר אצלכם כהתחלה לתרגיל בית גדול יותר!
+                </div>
+            </div-->
+        </div>
+
+    </div>
+
+    <div class="slide-number">
+        <span id="slide-total">11</span> / <span id="current-slide">1</span>
+    </div>
+
+    <!--div class="copyright">© חגית 2025</div-->
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="prevSlide()" id="prev-btn" disabled>הקודם →</button>
+        <button class="nav-btn" onclick="nextSlide()" id="next-btn">← הבא</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = n;
+            slides[currentSlide].classList.add('active');
+            const contentSlideNumber = currentSlide === 0 ? 0 : currentSlide;
+            if (currentSlide > 0) {
+                document.getElementById('current-slide').textContent = contentSlideNumber;
+            }
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+            const isTitle = slides[currentSlide].classList.contains('title-slide');
+            document.querySelector('.slide-number').style.display = isTitle ? 'none' : 'block';
+            document.querySelector('.copyright').style.display = isTitle ? 'none' : 'block';
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) showSlide(currentSlide - 1);
+        }
+
+        function showHint(hintId) {
+            document.getElementById(hintId).classList.add('show');
+            event.target.style.display = 'none';
+        }
+
+        function showQuestion(questionId) {
+            document.getElementById(questionId).classList.add('show');
+            event.target.style.display = 'none';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') prevSlide();
+            else if (e.key === 'ArrowLeft' || e.key === ' ') nextSlide();
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const isTitle = slides[currentSlide].classList.contains('title-slide');
+            document.querySelector('.slide-number').style.display = isTitle ? 'none' : 'block';
+            document.querySelector('.copyright').style.display = isTitle ? 'none' : 'block';
+            document.getElementById('slide-total').textContent = totalSlides - 1;
+        });
+    </script>
+</body>
+</html>
