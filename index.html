@@ -474,16 +474,16 @@
                     </div>
                 </div>
             </div>            <div class="code-display"><span class="code-keyword">Random</span> random = <span class="code-keyword">new</span> <span class="code-keyword">Random</span>();
-<span class="code-type">int</span> roll6 = 0, roll5 = 0, roll4 = 0;
+<span class="code-type">int</span> roll4 = 0, roll5 = 0, roll6 = 0;
 <span class="code-type">int</span> roll;
 <span class="code-keyword">for</span> (<span class="code-type">int</span> i = 1; i &lt;= 6; i++)
 {
     roll = random.Next(1, 7);
     Console.WriteLine(<span class="code-string">"Roll #"</span> + i + <span class="code-string">": "</span> + roll);
     
-    <span class="code-keyword">if</span> (i == 6) roll6 = roll;
-    <span class="code-keyword">if</span> (i == 5) roll5 = roll;
     <span class="code-keyword">if</span> (i == 4) roll4 = roll;
+    <span class="code-keyword">if</span> (i == 5) roll5 = roll;
+    <span class="code-keyword">if</span> (i == 6) roll6 = roll;
 }
 <span class="code-keyword">if</span> (roll6 == 6)
 {
@@ -508,8 +508,8 @@
                 • הטלה שניה = 2 <br>
                 • הטלה ראשונה = 1   
             </p>
-            <div class="code-display"><span class="code-type">int</span> roll6 = 0, roll5 = 0, roll4 = 0;
-<span class="code-type">int</span> roll3 = 0, roll2 = 0, roll1 = 0;
+            <div class="code-display"><span class="code-type">int</span> roll4 = 0, roll5 = 0, roll6 = 0;
+<span class="code-type">int</span> roll1 = 0, roll2 = 0, roll3 = 0;
 <span class="code-type">int</span> roll;
 
 <span class="code-keyword">for</span> (<span class="code-type">int</span> i = 1; i &lt;= 6; i++)
@@ -777,64 +777,32 @@
         <div class="slide content-slide">
             <div class="question">
                 לפני שנצלול לפרטים,<br>
-                בואו נתנסה בתוכנית קטנה!
+                בואו נתנסה בפעילות קצרה ונהיה בלשים!
             </div>
             <div class="focus-item" style="margin-top: 40px; font-size: 1.3rem;">
                 <div style="color: var(--primary-blue); font-weight: 600; margin-bottom: 15px;">
                     ⏰ הגיע הזמן לפעילות מעשית<br>
-                    קבלו קוד מוכן ושני אתגרים קטנים לשנות בו.
+                    קבלו תוכנית אחת מוכנה ותוכנית אחת חלקית שצריך לחקור ולהשלים.
                 </div>
                 <div>
                     <ol style="font-size: 1.2rem; line-height: 2; margin-right: 30px;">
-                        <li>התחלקו לקבוצות (2-3 תלמידים בקבוצה)</li>
-                        <li>היכנסו לסביבת הפיתוח. חפשו: <strong>#onlinegdb c</strong></li>
-                        <li>העתיקו את הקוד שקיבלתם במלואו, במקום כל מה שמופיע בחלון העריכה</li>
-                        <li>קראו את הקוד והבינו איך הוא עובד</li>
-                        <li>התחילו לשחק ולבחון את הזכרון שלכם</li>
+                        <li>התחלקו לזוגות וחקרו ביחד!</li>
+                        <li>היכנסו לסביבת הפיתוח. למשל: <strong>#onlinegdb c</strong></li>
+                        <li>העתיקו את התוכנית <strong>DiceGame</strong>: התבוננו בקוד, הריצו וודאו שהינכם מבינים את התוכנית.</li>
+                         <li>זהו משחק הקוביות והמדליות שקודם הצגנו.</li>
+                         <li>עכשיו פתחו את התוכנית <strong>DiceGameWithArrays</strong></li>
+                        <li>התבוננו בקוד, נסו לחקור, להבין ולהשלים את החסר!!!</li>
                     </ol>
                 </div>
             </div>
         </div>
 
         <!-- Slide 12: Activity instructions -->
-        <div class="slide content-slide">
-            <h2>פעילות: משחק זיכרון קוביות 🎲</h2>
-            <div class="focus-item">
-                <h3 style="color: var(--secondary-blue);">מהלך המשחק:</h3>
-                בחנו את הזכרון שלכם!
-                <ol style="font-size: 1.2rem; line-height: 2; margin-right: 30px;">
-                    <li>הטילו את הקוביה 6 פעמים והזינו בכל פעם</li>
-                    <li>נסו לזכור את הרצף</li>
-                    <li>הזינו מזכרונכם את ההטלות שקיבלת</li>
-                    <li>קבלו דירוג על התוצאות שלכם</li>
-                </ol>
-            </div>
-            <div class="focus-item" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.1)); border-color: var(--orange-accent); margin-top: 25px;">
-                <h3 style="color: var(--orange-accent);">🎯 אתגר 1:</h3>
-                <p style="font-size: 1.2rem; margin-top: 10px;">
-                    אם זה כבר קל מדי, שנו את הקוד לרצף של 7 הטלות במקום 6
-                </p>
-            </div>
-            <div class="focus-item" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(67, 56, 202, 0.1)); border-color: var(--purple); margin-top: 15px;">
-                <h3 style="color: var(--purple);">🎯 אתגר 2:</h3>
-                <p style="font-size: 1.2rem; margin-top: 10px;">
-                    שנו את התוכנית כך שהיא תשאל בהתחלה את המשתמש כמה הטלות הוא רוצה
-                </p>
-            </div>
-            <!--div style="margin-top: 25px; padding: 20px; background: var(--bg-light); border-radius: 10px; border-right: 4px solid var(--green);">
-                <div style="font-size: 1.2rem; color: var(--green); font-weight: 600; margin-bottom: 10px;">
-                    💡 טיפ חשוב:
-                </div>
-                <div style="font-size: 1.1rem;">
-                    הקוד הזה יישאר אצלכם כהתחלה לתרגיל בית גדול יותר!
-                </div>
-            </div-->
-        </div>
-
+  
     </div>
 
     <div class="slide-number">
-        <span id="slide-total">11</span> / <span id="current-slide">1</span>
+        <span id="slide-total">10</span> / <span id="current-slide">1</span>
     </div>
 
     <!--div class="copyright">© חגית 2025</div-->
