@@ -773,30 +773,57 @@
             </div>
         </div>
 
-        <!-- Slide 11: Transition to activity -->
+<!-- Slide 11: Transition to activity -->
         <div class="slide content-slide">
             <div class="question">
-                לפני שנצלול לפרטים,<br>
-                בואו נתנסה בפעילות קצרה ונהיה בלשים!
+                🔍 לפני שנצלול לפרטים,<br>
+                בואו נתנסה בחקירה קטנה!
             </div>
-            <div class="focus-item" style="margin-top: 40px; font-size: 1.3rem;">
-                <div style="color: var(--primary-blue); font-weight: 600; margin-bottom: 15px;">
-                    ⏰ הגיע הזמן לפעילות מעשית<br>
-                    קבלו תוכנית אחת מוכנה ותוכנית אחת חלקית שצריך לחקור ולהשלים.
+            
+            <!-- Main container with side elements -->
+            <div style="position: relative; margin-top: 40px;">
+                
+                <!-- Main instruction box -->
+                <div class="focus-item" style="font-size: 1.3rem; margin-left: 280px;">
+                    <div style="color: var(--primary-blue); font-weight: 600; margin-bottom: 15px; font-size: 1.4rem;">
+                        ⏰ הגיע הזמן לפעילות מעשית
+                    </div>
+                    <div>
+                        <ol style="font-size: 1.2rem; line-height: 2.2; margin-right: 30px;">
+                            <li>התחלקו לזוגות וקבלו קוביה 🎲</li>
+                            <li>היכנסו לסביבת הפיתוח (למשל: <span style="color: var(--secondary-blue); font-weight: 600;">OnlineGDB C#</span>)</li>
+                            <li>העתיקו את <span style="background: #e0f2fe; padding: 2px 8px; border-radius: 4px; font-weight: 600; color: var(--primary-blue);">DiceGame.cs</span> - הריצו, שחקו והבינו את המשחק</li>
+                            <li>עכשיו העתיקו את <span style="background: #fef3c7; padding: 2px 8px; border-radius: 4px; font-weight: 600; color: #92400e;">DiceGameWithArrays.cs</span></li>
+                            <li style="color: var(--orange-accent); font-weight: 600;">האתגר: חקרו את הקוד והשלימו את החלק החסר! 🥇🥈🥉</li>
+                        </ol>
+                    </div>
                 </div>
-                <div>
-                    <ol style="font-size: 1.2rem; line-height: 2; margin-right: 30px;">
-                        <li>התחלקו לזוגות וחקרו ביחד!</li>
-                        <li>היכנסו לסביבת הפיתוח. למשל: <strong>#onlinegdb c</strong></li>
-                        <li>העתיקו את התוכנית <strong>DiceGame</strong>: התבוננו בקוד, הריצו וודאו שהינכם מבינים את התוכנית.</li>
-                         <li>זהו משחק הקוביות והמדליות שקודם הצגנו.</li>
-                         <li>עכשיו פתחו את התוכנית <strong>DiceGameWithArrays</strong></li>
-                        <li>התבוננו בקוד, נסו לחקור, להבין ולהשלים את החסר!!!</li>
-                    </ol>
+                
+                <!-- Side elements positioned absolutely -->
+                
+                <!-- Real dice note - positioned around step 3 -->
+                <div style="position: absolute; left: 20px; top: 60px; width: 240px; background: #e0f2fe; padding: 15px; border-radius: 10px; border-left: 4px solid var(--secondary-blue); font-size: 1rem; text-align: right;">
+                    <div style="font-weight: 600; color: var(--primary-blue); margin-bottom: 5px;">🎲 שימו לב!</div>
+                    <div style="font-size: 0.95rem; color: var(--text-dark);">הפעם משחקים עם קוביה אמיתית - לא Random!</div>
                 </div>
+                
+                <!-- Hint button - positioned in middle -->
+                <div style="position: absolute; left: 20px; top: 200px; width: 240px; text-align: center;">
+                    <button class="hint-button" onclick="showHint('arrayHint')" style="font-size: 1.1rem; padding: 12px 20px;">💡 רמז חשוב</button>
+                    <div class="hint-reveal" id="arrayHint" style="margin-top: 15px; background: #fef3c7; padding: 15px; border-radius: 8px; border: 2px solid #f59e0b; font-size: 0.95rem; text-align: right;">
+                        <strong style="color: #92400e;">💡 טיפ קריטי:</strong><br>
+                        מערכים מתחילים מאינדקס 0!<br>
+                        ההטלה ה-6 נמצאת ב-<span style="background: white; padding: 2px 6px; border-radius: 3px; font-family: monospace;">rolls[5]</span>
+                    </div>
+                </div>
+                
+                <!-- Encouragement box - positioned at bottom -->
+                <div style="position: absolute; left: 20px; bottom: -420px; width: 240px; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 15px; border-radius: 10px; text-align: center; font-size: 1.1rem; font-weight: 600; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    🎯 בהצלחה בלשים!
+                </div>
+                
             </div>
         </div>
-
         <!-- Slide 12: Activity instructions -->
   
     </div>
